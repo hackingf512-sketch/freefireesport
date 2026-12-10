@@ -1,0 +1,416 @@
+<!-- ... existing code ... -->
+          <button id="nav-admin-btn" onclick="switchView('admin')" data-nav="admin" class="nav-btn hidden px-4 py-2 rounded-lg text-sm font-semibold transition-all flex items-center gap-2 bg-red-500/10 text-red-400 border border-red-500/30">
+            <i class="fa-solid fa-shield-halved"></i> Admin Panel
+          </button>
+        </nav>
+
+        <!-- Global Search Bar & Button (Search Players by ID/Username or Tournaments) -->
+        <div class="hidden sm:flex items-center bg-obsidian/90 border border-white/15 focus-within:border-neonOrange rounded-xl px-2.5 py-1.5 w-48 lg:w-64 transition">
+          <input type="text" id="global-search-input" onkeyup="handleGlobalSearch(event)" placeholder="Search ID, Player or Match..."
+            class="bg-transparent text-xs text-white placeholder-gray-400 focus:outline-none w-full" />
+          <button type="button" onclick="triggerGlobalSearch()" title="Search" class="ml-1.5 px-2.5 py-1 rounded-lg bg-neonOrange hover:bg-amber-500 text-obsidian text-xs font-bold transition flex items-center gap-1">
+            <i class="fa-solid fa-magnifying-glass"></i>
+          </button>
+        </div>
+
+        <!-- Right Controls: Wallet Pill + WhatsApp + User Account -->
+        <div class="flex items-center gap-2 sm:gap-3">
+<!-- ... existing code ... -->
+      <!-- Mobile Bottom-Style Sub-Navigation -->
+      <div class="flex md:hidden items-center justify-between gap-1 pb-2.5 overflow-x-auto">
+        <button onclick="switchView('tournaments')" data-nav="tournaments" class="nav-btn flex-1 py-2 px-2 rounded-lg text-xs font-semibold whitespace-nowrap text-center">
+          <i class="fa-solid fa-trophy mr-1 text-neonGold"></i> Matches
+        </button>
+        <button onclick="switchView('wallet')" data-nav="wallet" class="nav-btn flex-1 py-2 px-2 rounded-lg text-xs font-semibold whitespace-nowrap text-center">
+          <i class="fa-solid fa-wallet mr-1 text-neonOrange"></i> Wallet
+        </button>
+        <button onclick="switchView('my-matches')" data-nav="my-matches" class="nav-btn flex-1 py-2 px-2 rounded-lg text-xs font-semibold whitespace-nowrap text-center">
+          <i class="fa-solid fa-gamepad mr-1 text-emerald-400"></i> Joined
+        </button>
+        <button id="mobile-admin-btn" onclick="switchView('admin')" data-nav="admin" class="nav-btn hidden flex-1 py-2 px-2 rounded-lg text-xs font-semibold whitespace-nowrap text-center text-red-400">
+          <i class="fa-solid fa-shield-halved mr-1"></i> Admin
+        </button>
+      </div>
+
+      <!-- Mobile Search Bar & Button -->
+      <div class="flex sm:hidden items-center gap-2 pb-3">
+        <div class="flex items-center bg-obsidian/90 border border-white/15 focus-within:border-neonOrange rounded-xl px-3 py-2 w-full">
+          <input type="text" id="mobile-search-input" onkeyup="syncMobileSearch(event)" placeholder="Search Player ID / Username / Match..."
+            class="bg-transparent text-xs text-white placeholder-gray-400 focus:outline-none w-full" />
+          <button type="button" onclick="triggerGlobalSearch()" class="ml-2 px-3 py-1 rounded-lg bg-neonOrange text-obsidian text-xs font-bold flex items-center gap-1">
+            <i class="fa-solid fa-magnifying-glass"></i> Search
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Global Search Results Drawer / Modal -->
+  <div id="search-results-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+    <div class="bg-slateCard border border-neonOrange/40 rounded-2xl max-w-lg w-full p-6 shadow-2xl relative max-h-[85vh] overflow-y-auto">
+      <button onclick="closeModal('search-results-modal')" class="absolute top-4 right-4 text-gray-400 hover:text-white p-1">
+        <i class="fa-solid fa-xmark text-xl"></i>
+      </button>
+      <div class="flex items-center gap-2.5 mb-4">
+        <div class="w-10 h-10 rounded-xl bg-neonOrange/20 border border-neonOrange/40 flex items-center justify-center text-neonOrange">
+          <i class="fa-solid fa-magnifying-glass"></i>
+        </div>
+        <div>
+          <h3 class="font-display font-bold text-lg text-white">SEARCH RESULTS</h3>
+          <p id="search-query-subtitle" class="text-xs text-gray-400">Showing matching players & tournaments</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 mb-4">
+        <input type="text" id="modal-search-input" oninput="renderGlobalSearchResults(this.value)" placeholder="Type Free Fire UID, Username, or Match..."
+          class="w-full px-4 py-2.5 rounded-xl bg-obsidian border border-white/15 focus:border-neonOrange focus:outline-none text-white text-sm" />
+      </div>
+      <div id="global-search-results-body" class="space-y-3"></div>
+    </div>
+  </div>
+
+  <!-- Main Content Area -->
+<!-- ... existing code ... -->
+          <form onsubmit="handleWithdrawSubmit(event)" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-semibold text-gray-300 mb-1">Coins to Withdraw *</label>
+                <input type="number" id="withdraw-coins-input" min="10" value="10" oninput="updateWithdrawCalc()" required
+                  class="w-full px-4 py-2.5 rounded-xl bg-obsidian border border-white/15 focus:border-neonOrange focus:outline-none text-white font-display font-bold" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-gray-300 mb-1">You Will Receive (PKR)</label>
+                <div id="withdraw-pkr-display" class="w-full px-4 py-2.5 rounded-xl bg-neonGold/10 border border-neonGold/30 text-neonGold font-display font-extrabold">
+                  Rs. 50 PKR
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-gray-300 mb-1">EasyPaisa Account Holder Name (Title) *</label>
+              <input type="text" id="withdraw-title" placeholder="e.g. Ali Raza" required
+                class="w-full px-4 py-2.5 rounded-xl bg-obsidian border border-white/15 focus:border-neonOrange focus:outline-none text-white text-sm" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-gray-300 mb-1">Your EasyPaisa Mobile Number *</label>
+              <input type="tel" id="withdraw-number" placeholder="03XXXXXXXXX" required
+                class="w-full px-4 py-2.5 rounded-xl bg-obsidian border border-white/15 focus:border-neonOrange focus:outline-none text-white text-sm" />
+            </div>
+
+            <button type="submit" class="w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-neonOrange to-neonGold text-obsidian font-display font-extrabold text-sm tracking-wider shadow-lg glow-orange-hover transition flex items-center justify-center gap-2">
+              <i class="fa-brands fa-whatsapp text-lg"></i> REQUEST WITHDRAW & SEND TO WHATSAPP
+            </button>
+          </form>
+        </div>
+      </div>
+<!-- ... existing code ... -->
+        <!-- Admin Unlimited Coin Sender -->
+        <div class="bg-slateCard rounded-2xl border border-neonGold/30 p-6 space-y-4">
+          <h3 class="font-display font-bold text-lg text-white flex items-center gap-2">
+            <i class="fa-solid fa-wand-magic-sparkles text-neonGold"></i> Search ID & Send / Gift Coins
+          </h3>
+          <p class="text-xs text-gray-400">
+            As Admin, you hold <strong class="text-neonGold">∞ Unlimited Coins</strong>. Search any player by <strong class="text-white">Free Fire UID</strong> or <strong class="text-white">Username</strong> below and send coins instantly.
+          </p>
+
+          <!-- Dedicated Admin Player ID / Username Search Box -->
+          <div class="p-3.5 rounded-xl bg-obsidian/90 border border-neonOrange/30 space-y-2.5">
+            <label class="block text-xs font-bold uppercase text-neonOrange">Search Player ID or Username</label>
+            <div class="flex items-center gap-2">
+              <input type="text" id="admin-player-search-input" oninput="filterAdminPlayersList()" placeholder="Enter UID (e.g. 284910492) or Username..."
+                class="w-full px-3.5 py-2 rounded-xl bg-slateCard border border-white/15 focus:border-neonOrange focus:outline-none text-white text-sm" />
+              <button type="button" onclick="filterAdminPlayersList()" class="px-4 py-2 rounded-xl bg-neonOrange hover:bg-amber-500 text-obsidian font-display font-bold text-xs uppercase flex items-center gap-1.5 shrink-0">
+                <i class="fa-solid fa-magnifying-glass"></i> Search
+              </button>
+            </div>
+          </div>
+
+          <form onsubmit="handleAdminSendCoins(event)" class="space-y-4">
+            <div>
+              <label class="block text-xs font-semibold text-gray-300 mb-1">Selected Player Account</label>
+              <select id="admin-gift-user" class="w-full px-4 py-2.5 rounded-xl bg-obsidian border border-white/15 text-white text-sm">
+                <!-- Populated dynamically -->
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-gray-300 mb-1">Coins Amount to Send</label>
+              <input type="number" id="admin-gift-amount" min="1" value="50" required
+                class="w-full px-4 py-2.5 rounded-xl bg-obsidian border border-white/15 text-white font-display font-bold text-lg" />
+            </div>
+            <button type="submit" class="w-full py-3 rounded-xl bg-neonGold hover:bg-amber-400 text-obsidian font-display font-extrabold text-sm uppercase tracking-wider transition">
+              <i class="fa-solid fa-coins mr-1.5"></i> Instant Credit Coins
+            </button>
+          </form>
+
+          <!-- Registered Users Directory -->
+          <div class="pt-4 border-t border-white/10">
+            <div class="flex items-center justify-between mb-2">
+              <h4 class="text-xs font-bold uppercase text-gray-400">Matching Players & Wallets</h4>
+              <span id="admin-player-match-count" class="text-[11px] text-neonGold font-semibold"></span>
+            </div>
+            <div id="admin-users-list" class="space-y-2 max-h-56 overflow-y-auto"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+<!-- ... existing code ... -->
+    // ==================== WALLET: DEPOSIT & WITHDRAW ====================
+    function selectDepositCoins(amount) {
+// ... existing code ... -->
+    function handleWithdrawSubmit(e) {
+      e.preventDefault();
+      if (!requireLogin()) return;
+
+      const coins = parseInt(document.getElementById('withdraw-coins-input').value, 10);
+      const number = document.getElementById('withdraw-number').value.trim();
+      const title = document.getElementById('withdraw-title').value.trim();
+      const userObj = getCurrentUserObj();
+
+      if (coins < 10) {
+        showToast('Minimum withdrawal is 10 Coins (Rs. 50).', 'error');
+        return;
+      }
+
+      if (userObj.role !== 'admin' && userObj.coins < coins) {
+        showToast('Insufficient coin balance for this withdrawal.', 'error');
+        return;
+      }
+
+      if (userObj.role !== 'admin') {
+        userObj.coins -= coins;
+      }
+
+      const pkr = coins * COIN_TO_PKR_RATE;
+      const reqId = 'WTH-' + Math.floor(1000 + Math.random() * 9000);
+      appState.withdrawals.unshift({
+        id: reqId,
+        username: userObj.username,
+        uid: userObj.uid || 'N/A',
+        coins,
+        pkr,
+        accountNumber: number,
+        accountTitle: title,
+        status: 'Pending',
+        date: new Date().toLocaleString(),
+      });
+
+      saveState();
+      e.target.reset();
+      document.getElementById('withdraw-coins-input').value = 10;
+      updateWithdrawCalc();
+      showToast(`Withdrawal of <strong>${coins} Coins (Rs. ${pkr})</strong> requested! Opening WhatsApp...`, 'success');
+
+      // Automatically send pre-filled WhatsApp message with EasyPaisa Name & Number to Admin
+      const waText =
+        `💸 *EASYPAISA WITHDRAWAL REQUEST - FF ARENA PK*\n` +
+        `━━━━━━━━━━━━━━━━━━━━\n` +
+        `🆔 *Request ID:* ${reqId}\n` +
+        `🎮 *Player Username:* ${userObj.username}\n` +
+        `🔢 *Free Fire UID:* ${userObj.uid || 'N/A'}\n` +
+        `🪙 *Withdraw Coins:* ${coins} Coins\n` +
+        `💵 *Payout Amount:* Rs. ${pkr} PKR\n` +
+        `👤 *EasyPaisa Name:* ${title}\n` +
+        `📱 *EasyPaisa Number:* ${number}\n` +
+        `━━━━━━━━━━━━━━━━━━━━\n` +
+        `Please send my payout to the EasyPaisa details above.`;
+
+      window.open(`https://wa.me/${WHATSAPP_INTL}?text=${encodeURIComponent(waText)}`, '_blank');
+    }
+
+    // ==================== WHATSAPP QUICK MODAL ====================
+// ... existing code ... -->
+    // ==================== GLOBAL & ADMIN PLAYER SEARCH ====================
+    function syncMobileSearch(e) {
+      const val = e.target.value;
+      const desktopInput = document.getElementById('global-search-input');
+      if (desktopInput) desktopInput.value = val;
+      if (e.key === 'Enter') {
+        triggerGlobalSearch();
+      }
+    }
+
+    function handleGlobalSearch(e) {
+      const val = e.target.value;
+      const mobileInput = document.getElementById('mobile-search-input');
+      if (mobileInput) mobileInput.value = val;
+      if (e.key === 'Enter') {
+        triggerGlobalSearch();
+      }
+    }
+
+    function triggerGlobalSearch() {
+      const desktopVal = document.getElementById('global-search-input')?.value || '';
+      const mobileVal = document.getElementById('mobile-search-input')?.value || '';
+      const query = (desktopVal || mobileVal).trim();
+
+      const modalInput = document.getElementById('modal-search-input');
+      if (modalInput) modalInput.value = query;
+
+      renderGlobalSearchResults(query);
+      openModal('search-results-modal');
+    }
+
+    function renderGlobalSearchResults(rawQuery) {
+      const query = (rawQuery || '').trim().toLowerCase();
+      const container = document.getElementById('global-search-results-body');
+      const subtitle = document.getElementById('search-query-subtitle');
+      if (!container) return;
+
+      const isAdmin = appState.currentUser && appState.currentUser.role === 'admin';
+      const players = appState.users.filter(u => u.role === 'player');
+
+      const matchedPlayers = query
+        ? players.filter(p => p.username.toLowerCase().includes(query) || (p.uid && p.uid.toLowerCase().includes(query)))
+        : players;
+
+      const matchedTourneys = query
+        ? appState.tournaments.filter(t =>
+            t.title.toLowerCase().includes(query) ||
+            t.mode.toLowerCase().includes(query) ||
+            t.size.toLowerCase().includes(query) ||
+            t.map.toLowerCase().includes(query)
+          )
+        : [];
+
+      subtitle.textContent = query
+        ? `Results for "${rawQuery}" (${matchedPlayers.length} Players, ${matchedTourneys.length} Matches)`
+        : `Showing all ${players.length} registered players`;
+
+      let html = '';
+
+      // Matched Players Section
+      html += `<div class="space-y-2">
+        <div class="text-xs font-bold uppercase text-neonGold tracking-wider flex items-center justify-between">
+          <span><i class="fa-solid fa-users mr-1"></i> Registered Players (${matchedPlayers.length})</span>
+          ${isAdmin ? '<span class="text-[10px] text-emerald-400">Admin Quick Send Enabled</span>' : ''}
+        </div>`;
+
+      if (matchedPlayers.length === 0) {
+        html += `<div class="p-3 rounded-xl bg-obsidian/70 border border-white/10 text-xs text-gray-400">No player found matching "${escapeHTML(rawQuery)}".</div>`;
+      } else {
+        html += matchedPlayers.map(p => `
+          <div class="p-3 rounded-xl bg-obsidian border border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+            <div>
+              <div class="font-bold text-sm text-white flex items-center gap-2">
+                <span>${escapeHTML(p.username)}</span>
+                <span class="px-2 py-0.5 rounded bg-neonOrange/15 text-neonOrange text-[11px] font-mono">UID: ${escapeHTML(p.uid || 'N/A')}</span>
+              </div>
+              <div class="text-xs text-gray-400 mt-0.5">Balance: <strong class="text-neonGold">${p.coins} Coins</strong> (Rs. ${p.coins * COIN_TO_PKR_RATE})</div>
+            </div>
+            ${isAdmin ? `
+              <button type="button" onclick="adminQuickSelectPlayerForCoins('${escapeHTML(p.username)}')" class="px-3 py-1.5 rounded-lg bg-neonGold hover:bg-amber-400 text-obsidian font-display font-bold text-xs uppercase tracking-wider shrink-0 transition">
+                <i class="fa-solid fa-coins mr-1"></i> + Send Coins
+              </button>
+            ` : `
+              <span class="text-[11px] text-emerald-400 font-semibold"><i class="fa-solid fa-circle-check mr-1"></i>Verified Player</span>
+            `}
+          </div>
+        `).join('');
+      }
+      html += `</div>`;
+
+      // Matched Tournaments Section (if searching)
+      if (query) {
+        html += `<div class="space-y-2 pt-3 border-t border-white/10">
+          <div class="text-xs font-bold uppercase text-neonOrange tracking-wider">
+            <i class="fa-solid fa-trophy mr-1"></i> Matching Tournaments (${matchedTourneys.length})
+          </div>`;
+
+        if (matchedTourneys.length === 0) {
+          html += `<div class="p-3 rounded-xl bg-obsidian/70 border border-white/10 text-xs text-gray-400">No tournaments matched "${escapeHTML(rawQuery)}".</div>`;
+        } else {
+          html += matchedTourneys.map(t => `
+            <div class="p-3 rounded-xl bg-obsidian border border-white/10 flex items-center justify-between gap-2">
+              <div>
+                <div class="font-bold text-sm text-white">${escapeHTML(t.title)}</div>
+                <div class="text-xs text-gray-400">${t.mode} • ${t.size} • Entry: <span class="text-neonGold">${t.entryCoins} Coins</span></div>
+              </div>
+              <button type="button" onclick="closeModal('search-results-modal'); openJoinModal('${t.id}');" class="px-3 py-1.5 rounded-lg bg-neonOrange text-obsidian font-display font-bold text-xs uppercase shrink-0">
+                Join
+              </button>
+            </div>
+          `).join('');
+        }
+        html += `</div>`;
+      }
+
+      container.innerHTML = html;
+    }
+
+    function adminQuickSelectPlayerForCoins(username) {
+      closeModal('search-results-modal');
+      switchView('admin');
+      setAdminTab('create');
+      const select = document.getElementById('admin-gift-user');
+      if (select) {
+        select.value = username;
+      }
+      const amountInput = document.getElementById('admin-gift-amount');
+      if (amountInput) {
+        amountInput.focus();
+        amountInput.select();
+      }
+      showToast(`Selected <strong>${escapeHTML(username)}</strong> — enter coin amount & click Instant Credit Coins.`, 'info');
+    }
+
+    function filterAdminPlayersList() {
+      const searchVal = (document.getElementById('admin-player-search-input')?.value || '').trim().toLowerCase();
+      const players = appState.users.filter(u => u.role === 'player');
+      const filtered = searchVal
+        ? players.filter(u => u.username.toLowerCase().includes(searchVal) || (u.uid && u.uid.toLowerCase().includes(searchVal)))
+        : players;
+
+      const userSelect = document.getElementById('admin-gift-user');
+      if (userSelect) {
+        userSelect.innerHTML = filtered.length
+          ? filtered.map(u => `<option value="${escapeHTML(u.username)}">${escapeHTML(u.username)} (UID: ${escapeHTML(u.uid || 'N/A')} | ${u.coins} Coins)</option>`).join('')
+          : `<option value="">No matching player found</option>`;
+      }
+
+      const countEl = document.getElementById('admin-player-match-count');
+      if (countEl) {
+        countEl.textContent = `${filtered.length} of ${players.length} players`;
+      }
+
+      const usersList = document.getElementById('admin-users-list');
+      if (usersList) {
+        if (filtered.length === 0) {
+          usersList.innerHTML = `<div class="p-3 rounded-lg bg-obsidian text-xs text-gray-400">No player ID or username matched "${escapeHTML(searchVal)}".</div>`;
+        } else {
+          usersList.innerHTML = filtered.map(u => `
+            <div class="flex items-center justify-between gap-2 p-2.5 rounded-lg bg-obsidian border border-white/5 text-xs">
+              <div>
+                <span class="font-bold text-white">${escapeHTML(u.username)}</span>
+                <span class="text-gray-400 ml-1.5 font-mono">(UID: ${escapeHTML(u.uid || 'N/A')})</span>
+                <div class="text-[11px] text-neonGold font-bold mt-0.5">${u.coins} Coins (Rs. ${u.coins * COIN_TO_PKR_RATE})</div>
+              </div>
+              <button type="button" onclick="selectSearchedPlayerInAdmin('${escapeHTML(u.username)}')" class="px-2.5 py-1.5 rounded-lg bg-neonGold/20 hover:bg-neonGold text-neonGold hover:text-obsidian border border-neonGold/40 font-bold text-[11px] transition shrink-0">
+                Select & Send
+              </button>
+            </div>
+          `).join('');
+        }
+      }
+    }
+
+    function selectSearchedPlayerInAdmin(username) {
+      const select = document.getElementById('admin-gift-user');
+      if (select) select.value = username;
+      const amountInput = document.getElementById('admin-gift-amount');
+      if (amountInput) {
+        amountInput.focus();
+        amountInput.select();
+      }
+      showToast(`Player <strong>${escapeHTML(username)}</strong> selected for coin transfer.`, 'info');
+    }
+
+    // ==================== ADMIN PANEL RENDERING & ACTIONS ====================
+    function setAdminTab(tab) {
+// ... existing code ... -->
+      // 4. Populate Users Dropdown & Directory for Unlimited Coin Gifting (respecting search filter)
+      filterAdminPlayersList();
+    }
+
+    function handleApproveDeposit(id) {
+// ... existing code ... -->
